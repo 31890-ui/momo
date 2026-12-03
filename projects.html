@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ผลงานและโครงงาน | กวิสรา กองสุผล</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Sarabun:wght@400;500&display=swap" rel="stylesheet">
+<script>tailwind.config={theme:{extend:{colors:{mint:{50:'#f0fdf8',100:'#d9f7ea',200:'#b4eed7',500:'#2fbf8f',600:'#1f9d74',700:'#177a5c',900:'#0f3d31'}}}}}</script>
+<style>body{font-family:'Sarabun',sans-serif}h1,h2,h3,.font-head{font-family:'Prompt',sans-serif}</style>
+</head>
+<body class="bg-white text-slate-700 min-h-screen flex flex-col">
+
+<!-- ===== NAVBAR (เหมือนกันทุกหน้า) ===== -->
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-mint-100">
+  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a href="index.html" class="font-head font-semibold text-mint-700 text-lg">กวิสรา กองสุผล</a>
+    <button id="menuBtn" class="md:hidden p-2 text-mint-700" aria-label="เปิดเมนู">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="menu" class="hidden md:flex absolute md:static top-16 left-0 right-0 bg-white md:bg-transparent flex-col md:flex-row gap-1 md:gap-7 px-5 py-3 md:p-0 border-b md:border-0 border-mint-100 font-head text-sm">
+      <a href="index.html" class="py-2 text-slate-600 hover:text-mint-700">หน้าแรก</a>
+      <a href="about.html" class="py-2 text-slate-600 hover:text-mint-700">ประวัติส่วนตัว</a>
+      <a href="projects.html" class="py-2 text-mint-700 font-semibold md:border-b-2 border-mint-500">ผลงาน</a>
+      <a href="activities.html" class="py-2 text-slate-600 hover:text-mint-700">กิจกรรมและเกียรติบัตร</a>
+      <a href="contact.html" class="py-2 text-slate-600 hover:text-mint-700">ติดต่อ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="flex-1 max-w-6xl mx-auto w-full px-5 py-14">
+  <h1 class="text-3xl md:text-4xl font-semibold text-mint-900">ผลงานและโครงงาน</h1>
+
+  <!-- ปุ่มกรองหมวดหมู่ -->
+  <div id="filters" class="mt-6 flex flex-wrap gap-2 font-head text-sm">
+    <button data-f="all" class="filter px-5 py-2 rounded-full bg-mint-600 text-white">ทั้งหมด</button>
+    <button data-f="academic" class="filter px-5 py-2 rounded-full bg-mint-100 text-mint-900">วิชาการ</button>
+    <button data-f="creative" class="filter px-5 py-2 rounded-full bg-mint-100 text-mint-900">กิจกรรม/สร้างสรรค์</button>
+  </div>
+
+  <!-- การ์ดผลงาน: ข้อมูลใน data-title / data-desc จะแสดงใน Modal -->
+  <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <article class="card rounded-2xl overflow-hidden border border-mint-100" data-cat="creative" data-title="Recital เปียโนเดี่ยว" data-desc="จัดแสดงเดี่ยวเปียโนเต็มรายการ 45 นาที ประกอบด้วยผลงานของ Bach, Chopin และ Debussy วางแผนโปรแกรม ซ้อม ประสานงานสถานที่ และประชาสัมพันธ์ด้วยตนเอง มีผู้ชมกว่า 120 คน (ข้อมูลตัวอย่าง)">
+      <!-- เปลี่ยนเป็นรูปผลงานชิ้นที่ 1: images/project1.jpg -->
+      <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=900&q=80" alt="Recital เปียโนเดี่ยว" class="w-full aspect-video object-cover">
+      <div class="p-5"><h3 class="font-medium text-mint-900">Recital เปียโนเดี่ยว</h3><p class="mt-1 text-sm">กิจกรรม/สร้างสรรค์</p><button class="open mt-4 px-4 py-2 rounded-full bg-mint-600 text-white text-sm font-head hover:bg-mint-700">ดูรายละเอียด</button></div>
+    </article>
+
+    <article class="card rounded-2xl overflow-hidden border border-mint-100" data-cat="academic" data-title="วิเคราะห์ทฤษฎีดนตรีแจ๊ส" data-desc="โครงงานวิเคราะห์การดำเนินคอร์ดและการด้นสดในเพลงแจ๊สมาตรฐาน 5 เพลง พร้อมสรุปรูปแบบที่พบบ่อยและทำสื่อสอนสำหรับเพื่อนในชมรมดนตรี (ข้อมูลตัวอย่าง)">
+      <!-- เปลี่ยนเป็นรูปผลงานชิ้นที่ 2: images/project2.jpg -->
+      <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=900&q=80" alt="วิเคราะห์ทฤษฎีดนตรีแจ๊ส" class="w-full aspect-video object-cover">
+      <div class="p-5"><h3 class="font-medium text-mint-900">วิเคราะห์ทฤษฎีดนตรีแจ๊ส</h3><p class="mt-1 text-sm">วิชาการ</p><button class="open mt-4 px-4 py-2 rounded-full bg-mint-600 text-white text-sm font-head hover:bg-mint-700">ดูรายละเอียด</button></div>
+    </article>
+
+    <article class="card rounded-2xl overflow-hidden border border-mint-100" data-cat="creative" data-title="เพลงต้นฉบับ &quot;ยามเช้า&quot;" data-desc="ประพันธ์ทำนองและเรียบเรียงสำหรับวงเล็ก 4 ชิ้น บันทึกเสียงและมิกซ์เองในห้องบันทึกเสียงของโรงเรียน เผยแพร่บนแพลตฟอร์มสตรีมมิ่ง (ข้อมูลตัวอย่าง)">
+      <!-- เปลี่ยนเป็นรูปผลงานชิ้นที่ 3: images/project3.jpg -->
+      <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80" alt="เพลงต้นฉบับ ยามเช้า" class="w-full aspect-video object-cover">
+      <div class="p-5"><h3 class="font-medium text-mint-900">เพลงต้นฉบับ "ยามเช้า"</h3><p class="mt-1 text-sm">กิจกรรม/สร้างสรรค์</p><button class="open mt-4 px-4 py-2 rounded-full bg-mint-600 text-white text-sm font-head hover:bg-mint-700">ดูรายละเอียด</button></div>
+    </article>
+
+    <article class="card rounded-2xl overflow-hidden border border-mint-100" data-cat="academic" data-title="ดนตรีกับสมาธิในการเรียน" data-desc="โครงงานวิทยาศาสตร์เปรียบเทียบสมาธิของนักเรียน 40 คน ระหว่างการอ่านหนังสือเงียบๆ กับการฟังดนตรีบรรเลง สรุปผลด้วยสถิติเบื้องต้น ได้รางวัลชนะเลิศระดับโรงเรียน (ข้อมูลตัวอย่าง)">
+      <!-- เปลี่ยนเป็นรูปผลงานชิ้นที่ 4: images/project4.jpg -->
+      <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80" alt="ดนตรีกับสมาธิในการเรียน" class="w-full aspect-video object-cover">
+      <div class="p-5"><h3 class="font-medium text-mint-900">ดนตรีกับสมาธิในการเรียน</h3><p class="mt-1 text-sm">วิชาการ</p><button class="open mt-4 px-4 py-2 rounded-full bg-mint-600 text-white text-sm font-head hover:bg-mint-700">ดูรายละเอียด</button></div>
+    </article>
+
+    <article class="card rounded-2xl overflow-hidden border border-mint-100" data-cat="creative" data-title="คอนเสิร์ตการกุศลของโรงเรียน" data-desc="เป็นผู้ประสานงานและนักดนตรีในคอนเสิร์ตการกุศลระดมทุนซื้ออุปกรณ์การเรียนให้โรงเรียนในพื้นที่ห่างไกล ระดมทุนได้ 35,000 บาท (ข้อมูลตัวอย่าง)">
+      <!-- เปลี่ยนเป็นรูปผลงานชิ้นที่ 5: images/project5.jpg -->
+      <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=900&q=80" alt="คอนเสิร์ตการกุศล" class="w-full aspect-video object-cover">
+      <div class="p-5"><h3 class="font-medium text-mint-900">คอนเสิร์ตการกุศลของโรงเรียน</h3><p class="mt-1 text-sm">กิจกรรม/สร้างสรรค์</p><button class="open mt-4 px-4 py-2 rounded-full bg-mint-600 text-white text-sm font-head hover:bg-mint-700">ดูรายละเอียด</button></div>
+    </article>
+
+    <article class="card rounded-2xl overflow-hidden border border-mint-100" data-cat="academic" data-title="รายงานประวัติศาสตร์ดนตรีตะวันตก" data-desc="รายงานค้นคว้าความยาว 30 หน้า เรื่องวิวัฒนาการของดนตรีตะวันตกจากยุคบาโรกถึงโรแมนติก พร้อมตัวอย่างบทเพลงและแหล่งอ้างอิงภาษาอังกฤษ (ข้อมูลตัวอย่าง)">
+      <!-- เปลี่ยนเป็นรูปผลงานชิ้นที่ 6: images/project6.jpg -->
+      <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80" alt="รายงานประวัติศาสตร์ดนตรี" class="w-full aspect-video object-cover">
+      <div class="p-5"><h3 class="font-medium text-mint-900">รายงานประวัติศาสตร์ดนตรีตะวันตก</h3><p class="mt-1 text-sm">วิชาการ</p><button class="open mt-4 px-4 py-2 rounded-full bg-mint-600 text-white text-sm font-head hover:bg-mint-700">ดูรายละเอียด</button></div>
+    </article>
+  </div>
+</main>
+
+<!-- ===== MODAL ===== -->
+<div id="modal" class="hidden fixed inset-0 z-50 bg-black/70 p-4 overflow-y-auto" role="dialog" aria-modal="true">
+  <div class="max-w-2xl mx-auto my-8 bg-white rounded-2xl overflow-hidden relative">
+    <button id="close" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-mint-900 text-xl" aria-label="ปิด">&times;</button>
+    <img id="mImg" src="" alt="" class="w-full aspect-video object-cover">
+    <div class="p-6"><h2 id="mTitle" class="text-2xl font-semibold text-mint-900"></h2><p id="mDesc" class="mt-3 leading-relaxed"></p></div>
+  </div>
+</div>
+
+<!-- ===== FOOTER (เหมือนกันทุกหน้า) ===== -->
+<footer class="bg-mint-900 text-mint-100">
+  <div class="max-w-6xl mx-auto px-5 py-8 flex flex-col sm:flex-row justify-between gap-3 text-sm">
+    <p>© 2026 กวิสรา กองสุผล | โรงเรียนเตรียมอุดมศึกษาพัฒนาการ รัชดา</p>
+    <p>Portfolio สำหรับสมัครคณะดุริยางค์ศิลป์ สาขาดนตรีตะวันตก</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('menuBtn').onclick=()=>document.getElementById('menu').classList.toggle('hidden');
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&!e.target.dataset.f){e.target.dataset.f=1;e.target.src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23b4eed7'/%3E%3C/svg%3E"}},true);
+
+// กรองหมวดหมู่
+const cards=document.querySelectorAll('.card'),btns=document.querySelectorAll('.filter');
+btns.forEach(b=>b.onclick=()=>{
+  btns.forEach(x=>x.className='filter px-5 py-2 rounded-full bg-mint-100 text-mint-900');
+  b.className='filter px-5 py-2 rounded-full bg-mint-600 text-white';
+  cards.forEach(c=>c.classList.toggle('hidden',b.dataset.f!=='all'&&c.dataset.cat!==b.dataset.f));
+});
+
+// Modal
+const modal=document.getElementById('modal');
+const closeModal=()=>modal.classList.add('hidden');
+document.querySelectorAll('.open').forEach(b=>b.onclick=()=>{
+  const c=b.closest('.card'),img=c.querySelector('img');
+  document.getElementById('mImg').src=img.src.replace('w=900','w=1400');
+  document.getElementById('mImg').alt=img.alt;
+  document.getElementById('mTitle').textContent=c.dataset.title;
+  document.getElementById('mDesc').textContent=c.dataset.desc;
+  modal.classList.remove('hidden');
+});
+document.getElementById('close').onclick=closeModal;
+modal.onclick=e=>{if(e.target===modal)closeModal()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
